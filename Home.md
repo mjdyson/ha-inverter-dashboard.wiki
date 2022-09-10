@@ -7,7 +7,7 @@ Having recently installed a solar + battery system in my house, I soon realised 
 * 5kW Hybrid Inverter (Max Output)
 * 6kW Solar PV Array (West East orientation)
 * 10kWh Batteries
-* * 3kW Max Output from Batteries
+ * 3kW Max Output from Batteries
 
 # Goals
 1. To help the family make better decisions about high-usage appliance scheduling
