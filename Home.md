@@ -18,3 +18,15 @@ Having recently installed a solar + battery system in my house, I soon realised 
 
 ![Energy Dashboard Annotated](https://user-images.githubusercontent.com/4598068/189481685-e70c3447-18fe-49e1-abd5-c04964399200.png)
 
+# Current Energy Mix
+https://github.com/MindFreeze/ha-sankey-chart
+This section is driven by a HACS component called Sankey Chart.
+More information ... >>
+
+# 0-100% Utilisation
+
+# Daily Cost of Consumption
+
+# Other Stats
+
+# Inverter Utilisation
