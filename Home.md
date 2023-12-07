@@ -36,37 +36,37 @@ The actual maximum output at any given time is variable:
 
 To calculate the max output I assumed that 3000W are always available, except when my batteries at at 20% or less (this is the minimum SoC I maintain to protect the batteries). The else condition is for when my batteries are no longer outputting, just take solar power. 
 
-    `- name: "Inverter Max Output"
+     - name: "Inverter Max Output"
        unit_of_measurement: "W"
        state: >-
          {% if (states.sensor.battery_state_of_charge.state | float > 20) -%} 
            {{ 3000 + states.sensor.pv_power.state | float }}
          {%- else -%}
            {{ states.sensor.pv_power.state | float }}
-         {%- endif %}`
+         {%- endif %}
 
 The next issue to overcome, was to cap my max output at 5000W. In truth, I could have incorporated this into the previous step, but I like to show my working.
 
-    `- name: "Inverter Max Output Capped"
+     - name: "Inverter Max Output Capped"
        unit_of_measurement: "W"
        state: >-
          {% if (states.sensor.inverter_max_output.state | float > 5000) -%} 
            {{ 5000 }}
          {%- else -%}
            {{ states.sensor.inverter_max_output.state }}
-         {%- endif %}`
+         {%- endif %}
 
 The final part for the template sensors is the utilisation value. Here, the load_power state is the instantaneous PV output from the panels coming direct from Solar Assistant's MQTT feed into HA.
 
-    `- name: "Inverter Utilisation"
+    - name: "Inverter Utilisation"
        unit_of_measurement: "%"
        state: >-
-         {{ (states.sensor.load_power.state | float / states.sensor.inverter_max_output_capped.state | float * 100) | round(0) }}`
+         {{ (states.sensor.load_power.state | float / states.sensor.inverter_max_output_capped.state | float * 100) | round(0) }}
 
 The bar card itself is quite straightforward.
 I added an extra horizontal stack in the process so that I could fit the other entity cards to the side.
 
-    `- type: vertical-stack
+     - type: vertical-stack
        cards:
          - type: horizontal-stack
              title: Inverter
@@ -90,7 +90,7 @@ I added an extra horizontal stack in the process so that I could fit the other e
                      to: '100'
                   entities:
                     - entity: sensor.inverter_utilisation
-                      name: Inverter utilisation`
+                      name: Inverter utilisation
 
 # Daily Cost of Consumption
 
