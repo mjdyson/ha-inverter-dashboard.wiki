@@ -29,7 +29,8 @@ My thoughts were to have all of my providers on the left, and the consumers on t
 * Solar power (orange / like the sun), drives house load, battery charging and export
 * Battery power (green / good), drives house load and export (maybe)
 
-   `type: vertical-stack
+
+    type: vertical-stack
     title: Energy Usage
     cards:
       - type: custom:sankey-chart
