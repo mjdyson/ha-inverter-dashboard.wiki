@@ -54,7 +54,8 @@ The next issue to overcome, was to cap my max output at 5000W. In truth, I could
         {{ 5000 }}
       {%- else -%}
         {{ states.sensor.inverter_max_output.state }}
-      {%- endif %}`
+      {%- endif %}
+`
 
 The final part for the template sensors is the utilisation value. Here, the load_power state is the instantaneous PV output from the panels coming direct from Solar Assistant's MQTT feed into HA.
 
