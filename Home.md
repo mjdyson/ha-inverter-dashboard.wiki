@@ -21,7 +21,58 @@ Having recently installed a solar + battery system in my house, I soon realised 
 # Current Energy Mix
 https://github.com/MindFreeze/ha-sankey-chart
 This section is driven by a HACS component called Sankey Chart.
-More information ... >>
+
+Guidance through this card is going to be heavily dependent on the entities you have in your system and how you want them displayed. Use my example as a formatting guide. The important thing is that you create children links from the items you display on the left, to the entities on the right. 
+
+My thoughts were to have all of my providers on the left, and the consumers on the right.
+* Grid power (red / bad), drives house load and battery charging
+* Solar power (orange / like the sun), drives house load, battery charging and export
+* Battery power (green / good), drives house load and export (maybe)
+
+    type: vertical-stack
+    title: Energy Usage
+    cards:
+      - type: custom:sankey-chart
+        header: Energy Usage
+        height: 370
+        show_names: true
+        wide: true
+        round: 2
+        unit_prefix: k
+        sections:
+          - entities:
+              - entity_id: sensor.grid_power_in
+                name: from grid
+                color: red
+                children:
+                  - sensor.load_power_calc
+                  - sensor.battery_power_charge
+              - entity_id: sensor.battery_power_discharge
+                name: from batteries
+                color: green
+                children:
+                  - sensor.load_power_calc
+                  - sensor.grid_power_out
+              - entity_id: sensor.pv_power
+                name: from solar
+                color: orange
+                children:
+                  - sensor.load_power_calc
+                  - sensor.battery_power_charge
+                  - sensor.grid_power_out
+          - entities:
+              - entity_id: sensor.load_power_calc
+                name: house load
+                color: grey
+              - entity_id: sensor.battery_power_charge
+                color: green
+                name: battery charging
+              - entity_id: sensor.grid_power_out
+                color: red
+                name: grid power out
+    view_layout:
+      grid-area: graph
+
 
 # 0-100% Utilisation
 This bar card needs a bit of setting up. with some template sensors.
