@@ -3,6 +3,9 @@ Welcome to the ha-inverter-dashboard wiki!
 # Introduction
 Having recently installed a solar + battery system in my house, I soon realised that there are limitations on how much power the hybrid inverter could provide - especially when all of the high-draw kitchen appliances are running at once. The main goal has been to reduce reliance on the grid and working as much as possible within the capabilities of the system. Communicating the intricacies of the system with my family has been hard, so as a result, I decided to create a Home Assistant dashboard to help out. It takes into account all of the variables and offers an easy to digest visualisation on how much headroom there is left in the system.
 
+In order to get the data in near real time (around every 2-3 seconds), I bought Solar Assistant. This feeds live data over MQTT to HA and has been well worth the money. 
+[https://solar-assistant.io/](https://solar-assistant.io/)
+
 # System Details
 * 5kW Hybrid Inverter (Max Output)
 * 6kW Solar PV Array (3-3 split evenly over West/East orientation)
@@ -76,7 +79,9 @@ view_layout:
 ```
 
 # 0-100% Utilisation
-This bar card needs a bit of setting up. with some template sensors.
+This bar card needs a bit of setting up. with some template sensors. You'll want to use the templates.yaml file to add some of the following code in.
+[https://www.home-assistant.io/integrations/template/](https://www.home-assistant.io/integrations/template/)
+
 I defined utilisation as the current usage as a percentage of the total available (or demand/max * 100)
 
 The maximum my hybrid inverter can output is 5kW.
