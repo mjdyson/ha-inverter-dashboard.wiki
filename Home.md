@@ -16,7 +16,7 @@ Having recently installed a solar + battery system in my house, I soon realised 
 4. To offer meaningful statistics about daily costs
 5. To display time remaining until our off-peak tariff (to easily add delays to appliances that run overnight)
 
-![Energy Dashboard Annotated]!(https://github.com/mjdyson/ha-inverter-dashboard/assets/4598068/df4896e9-be3a-47d2-86f5-5c83d3c00ddf)
+![Energy Dashboard Annotated](https://github.com/mjdyson/ha-inverter-dashboard/assets/4598068/df4896e9-be3a-47d2-86f5-5c83d3c00ddf)
 
 # Current Energy Mix
 This section is driven by a HACS component called Sankey Chart. [https://github.com/MindFreeze/ha-sankey-chart](https://github.com/MindFreeze/ha-sankey-chart)
