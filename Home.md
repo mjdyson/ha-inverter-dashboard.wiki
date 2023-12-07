@@ -24,6 +24,69 @@ This section is driven by a HACS component called Sankey Chart.
 More information ... >>
 
 # 0-100% Utilisation
+This bar card needs a bit of setting up. with some template sensors.
+I defined utilisation as the current usage as a percentage of the total available (or demand/max * 100)
+
+The maximum my hybrid inverter can output is 5kW.
+The maximum my batteries can output is 3kW. 
+The actual maximum output at any given time is variable:
+* During the darkness of night, the maximum "green" output is from the batteries alone, or 3kW
+* During the brightest day of sunshine, the maximum green output is 5kW from solar power alone.
+* In cases when solar is not so strong, my batteries will top up the green output to 5kW max (e.g. 2kW Solar + 3kW Batteries)
+
+To calculate the max output I assumed that 3000W are always available, except when my batteries at at 20% or less (this is the minimum SoC I maintain to protect the batteries). The else condition is for when my batteries are no longer outputting, just take solar power. 
+`- name: "Inverter Max Output"
+    unit_of_measurement: "W"
+    state: >-
+      {% if (states.sensor.battery_state_of_charge.state | float > 20) -%} 
+        {{ 3000 + states.sensor.pv_power.state | float }}
+      {%- else -%}
+        {{ states.sensor.pv_power.state | float }}
+      {%- endif %}`
+
+The next issue to overcome, was to cap my max output at 5000W. In truth, I could have incorporated this into the previous step, but I like to show my working.
+`- name: "Inverter Max Output Capped"
+    unit_of_measurement: "W"
+    state: >-
+      {% if (states.sensor.inverter_max_output.state | float > 5000) -%} 
+        {{ 5000 }}
+      {%- else -%}
+        {{ states.sensor.inverter_max_output.state }}
+      {%- endif %}`
+
+The final part for the template sensors is the utilisation value. Here, the load_power state is the instantaneous PV output from the panels coming direct from Solar Assistant's MQTT feed into HA.
+`- name: "Inverter Utilisation"
+    unit_of_measurement: "%"
+    state: >-
+      {{ (states.sensor.load_power.state | float / states.sensor.inverter_max_output_capped.state | float * 100) | round(0) }}`
+
+The bar card itself is quite straightforward.
+I added an extra horizontal stack in the process so that I could fit the other entity cards to the side.
+`- type: vertical-stack
+        cards:
+          - type: horizontal-stack
+            title: Inverter
+            cards:
+              - type: custom:bar-card
+                height: 550px
+                direction: up
+                positions:
+                  icon: 'off'
+                  indicator: inside
+                  name: outside
+                severity:
+                  - color: Green
+                    to: '25'
+                    from: '0'
+                  - color: Orange
+                    from: '26'
+                    to: '75'
+                  - color: Red
+                    from: '76'
+                    to: '100'
+                entities:
+                  - entity: sensor.inverter_utilisation
+                    name: Inverter utilisation`
 
 # Daily Cost of Consumption
 
