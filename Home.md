@@ -16,11 +16,10 @@ Having recently installed a solar + battery system in my house, I soon realised 
 4. To offer meaningful statistics about daily costs
 5. To display time remaining until our off-peak tariff (to easily add delays to appliances that run overnight)
 
-![Energy Dashboard Annotated](https://user-images.githubusercontent.com/4598068/189481685-e70c3447-18fe-49e1-abd5-c04964399200.png)
+![Energy Dashboard Annotated]!(https://github.com/mjdyson/ha-inverter-dashboard/assets/4598068/df4896e9-be3a-47d2-86f5-5c83d3c00ddf)
 
 # Current Energy Mix
-https://github.com/MindFreeze/ha-sankey-chart
-This section is driven by a HACS component called Sankey Chart.
+This section is driven by a HACS component called Sankey Chart. [https://github.com/MindFreeze/ha-sankey-chart](https://github.com/MindFreeze/ha-sankey-chart)
 
 Guidance through this card is going to be heavily dependent on the entities you have in your system and how you want them displayed. Use my example as a formatting guide. The important thing is that you create children links from the items you display on the left, to the entities on the right. 
 
