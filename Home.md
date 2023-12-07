@@ -36,7 +36,7 @@ The actual maximum output at any given time is variable:
 
 To calculate the max output I assumed that 3000W are always available, except when my batteries at at 20% or less (this is the minimum SoC I maintain to protect the batteries). The else condition is for when my batteries are no longer outputting, just take solar power. 
 
-`- name: "Inverter Max Output"
+    `- name: "Inverter Max Output"
     unit_of_measurement: "W"
     state: >-
       {% if (states.sensor.battery_state_of_charge.state | float > 20) -%} 
